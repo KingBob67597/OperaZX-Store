@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OperaZX | Official Store</title>
+<style>
+:root{--bg:#090d16;--panel:#121a29;--panel2:#192438;--line:#2b3a52;--muted:#aab6c9;--gold:#ffbd27;--cyan:#4fd8ff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#263b5b 0%,#101827 38%,var(--bg) 78%);color:#f5f7fb;font-family:Arial,Helvetica,sans-serif}
+a{color:inherit}
+header{position:sticky;top:0;z-index:5;background:rgba(8,13,23,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:1000;letter-spacing:1px;font-size:25px}.logo span{color:var(--gold)}
+.nav small{color:var(--muted)}
+.cart{border:1px solid #465875;border-radius:10px;padding:10px 14px;background:#172338;font-weight:700}
+main{max-width:1120px;margin:auto;padding:42px 22px 70px}
+.hero{text-align:center;padding:55px 16px 42px}
+.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:3px}
+h1{font-size:clamp(38px,7vw,68px);margin:13px 0 12px;line-height:1.02}
+h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:17px;line-height:1.6;margin:0 auto;max-width:620px}
+.server{display:inline-block;margin-top:23px;padding:11px 16px;border:1px solid #3c4d68;background:#111c2d;border-radius:10px;color:#ffe16b;font-family:monospace}
+.section-title{text-align:center;margin:15px 0 26px}
+.section-title h2{font-size:29px;margin:0 0 8px}.section-title p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.rank{background:linear-gradient(160deg,#1a2940,#101827 70%);border:1px solid var(--line);border-radius:16px;padding:22px 18px;position:relative;overflow:hidden;box-shadow:0 14px 32px #0004}
+.rank:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--rank)}
+.rank h3{font-size:27px;margin:5px 0 8px;color:var(--rank)}
+.tag{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1.5px;font-weight:700}
+.price{font-size:25px;font-weight:900;margin:20px 0 7px}
+.price-note{color:var(--muted);font-size:12px;min-height:30px}
+.perks{list-style:none;padding:0;margin:18px 0 22px;color:#d8e0ed;font-size:14px;line-height:1.8;min-height:74px}
+.perks li:before{content:"✦";color:var(--rank);margin-right:8px}
+button{font:inherit;cursor:pointer}
+.buy{width:100%;border:0;border-radius:9px;padding:12px;background:var(--rank);color:#101522;font-weight:900}
+.buy:disabled{opacity:.55;cursor:not-allowed}
+.note{color:var(--muted);font-size:12px;line-height:1.6;text-align:center;margin:18px auto 0;max-width:720px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:42px}
+.info article{background:#111b2b;border:1px solid var(--line);border-radius:14px;padding:20px}
+.info h3{margin:0 0 8px}.info p{margin:0;color:var(--muted);line-height:1.6;font-size:14px}
+.staff{margin-top:38px;text-align:center;padding:24px;border:1px dashed #43536c;border-radius:14px;background:#0e1725}
+.staff h3{margin:0 0 9px}.staff p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:#8391a7;font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#000a;z-index:10;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}.dialog{width:min(440px,100%);background:#121d2e;border:1px solid #42536e;border-radius:16px;padding:24px;box-shadow:0 20px 70px #0009}
+.dialog h2{margin:0 0 10px}.dialog p{color:var(--muted);line-height:1.55;font-size:14px}
+.dialog button{padding:11px 16px;border-radius:8px;border:1px solid #526582;background:#1d2b41;color:white;margin:6px 6px 0 0}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid,.info{grid-template-columns:1fr}#ticketForm{grid-template-columns:1fr!important}#ticketForm label{grid-column:1/-1}.hero{padding-top:35px}.nav{padding:13px 16px}.logo{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div><div class="logo">OPERA<span>ZX</span></div><small>OFFICIAL SERVER STORE</small></div><div class="cart" id="cartCount">Cart: 0</div></div></header>
+<main>
+<section class="hero">
+  <div class="eyebrow">OPERA ZX NETWORK</div>
+  <h1>UPGRADE YOUR <span>GAME.</span></h1>
+  <p>Choose a rank, unlock your server perks, and make your mark on OperaZX.</p>
+  <div class="server">operazxpvp.eagler.host</div>
+</section>
+<section>
+  <div class="section-title"><h2>PLAYER RANKS</h2><p>Find the rank that fits your playstyle.</p></div>
+  <div class="grid" id="rankGrid">
+    <article class="rank" style="--rank:#ffe04b"><div class="tag">Starter upgrade</div><h3>VIP</h3><div class="price">$4.99</div><div class="price-note">Suggested one-time price</div><ul class="perks"><li>VIP chat name color</li><li>VIP tag beside your name</li><li>Small daily coin bonus</li><li>Extra cosmetic options</li></ul><button class="buy" disabled>Coming soon</button></article>
+    <article class="rank" style="--rank:#f3a51e"><div class="tag">Enhanced upgrade</div><h3>VIP+</h3><div class="price">$9.99</div><div class="price-note">Suggested one-time price</div><ul class="perks"><li>Everything in VIP</li><li>Distinct VIP+ chat color</li><li>Bigger daily coin bonus</li><li>More cosmetic choices</li></ul><button class="buy" disabled>Coming soon</button></article>
+    <article class="rank" style="--rank:#36bfff"><div class="tag">Premium upgrade</div><h3>MVP</h3><div class="price">$14.99</div><div class="price-note">Suggested one-time price</div><ul class="perks"><li>Everything in VIP+</li><li>Premium MVP chat tag</li><li>Large daily coin bonus</li><li>Priority cosmetic unlocks</li><li>Extra personal home slot</li></ul><button class="buy" disabled>Coming soon</button></article>
+    <article class="rank" style="--rank:#20d69a"><div class="tag">Elite upgrade</div><h3>MVP+</h3><div class="price">$19.99</div><div class="price-note">Suggested one-time price</div><ul class="perks"><li>Everything in MVP</li><li>Exclusive MVP+ chat tag</li><li>Largest daily coin bonus</li><li>Extra personal home slot</li><li>Exclusive cosmetic bundle</li></ul><button class="buy" disabled>Coming soon</button></article>
+  </div>
+  <p class="note">These are suggested rank benefits, not active server permissions yet. Confirm plugin support and configure each perk before selling ranks. No payment is collected on this demo page.</p>
+</section>
+<section class="info">
+  <article><h3>Fair rank upgrades</h3><p>Suggested benefits focus on tags, cosmetics, coins, and convenience rather than stronger combat abilities. Configure and test every perk on the server before launch.</p></article>
+  <article><h3>Need help?</h3><p>Add your official support Discord or contact method here before publishing the store.</p></article>
+</section>
+
+<section class="info" id="order-ticket" style="margin-top:34px">
+  <article style="grid-column:1/-1">
+    <h3>Open a rank purchase ticket</h3>
+    <p style="margin-top:8px"><a href="https://discord.gg/256PxTkdQQ" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;background:#5865F2;color:white;font-weight:800;padding:11px 16px;border-radius:9px">Join OperaZX Discord</a></p>
+    <p>Choose the rank you want and enter your in-game username. This creates a ticket message for you to send in the official OperaZX Discord support server. A staff member will confirm the order and explain the adult-managed payment process. Do not post payment card details or passwords in a ticket.</p>
+    <form id="ticketForm" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px">
+      <label style="display:grid;gap:7px;color:#d8e0ed;font-size:13px;font-weight:700">Minecraft username
+        <input id="mcUsername" required maxlength="16" autocomplete="off" placeholder="Your in-game username" style="width:100%;padding:12px;border-radius:8px;border:1px solid #465875;background:#0b1422;color:white">
+      </label>
+      <label style="display:grid;gap:7px;color:#d8e0ed;font-size:13px;font-weight:700">Rank requested
+        <select id="rankChoice" style="width:100%;padding:12px;border-radius:8px;border:1px solid #465875;background:#0b1422;color:white">
+          <option>VIP — $4.99</option><option>VIP+ — $9.99</option><option>MVP — $14.99</option><option>MVP+ — $19.99</option>
+        </select>
+      </label>
+      <div style="grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="buy" type="submit" style="max-width:240px;--rank:#4fd8ff">Create ticket message</button>
+        <button type="button" id="copyTicket" style="border:1px solid #526582;border-radius:9px;padding:12px 15px;background:#1d2b41;color:white;font-weight:700" disabled>Copy message</button>
+      </div>
+    </form>
+    <pre id="ticketOutput" aria-live="polite" style="display:none;white-space:pre-wrap;overflow-wrap:anywhere;background:#0a1320;border:1px solid #34445d;border-radius:10px;padding:14px;color:#dce7f7;font:13px/1.6 monospace;margin-top:14px"></pre>
+    <p class="note" style="text-align:left;margin-left:0">This invite joins the OperaZX Discord server. After joining, open the server's rank-purchase/support ticket channel and submit your prepared message. This preview does not create or send a Discord ticket and does not collect payment.</p>
+  </article>
+</section>
+<section class="staff"><h3>STAFF & SPECIAL RANKS</h3><p>Builder · Helper · Sr-Helper · Mod · Sr-Mod · Media · YouTube · Developer · Head-Developer · Admin · Co-owner · Owner<br>These ranks are staff-assigned and are not available for purchase.</p></section>
+</main>
+<footer>© OperaZX — Unofficial store preview. Minecraft is a trademark of Microsoft/Mojang; this server is not affiliated with or endorsed by them.</footer>
+<div class="modal" id="modal"><div class="dialog"><h2>Store setup needed</h2><p>This is a website preview. Before accepting real orders, the server owner or an adult responsible for the store needs to set prices, confirm rank perks, configure a secure payment provider, and connect automatic or manual rank delivery.</p><button id="closeModal">Close</button></div></div>
+<script>
+document.getElementById('cartCount').addEventListener('click',()=>document.getElementById('modal').classList.add('open'));
+document.getElementById('closeModal').addEventListener('click',()=>document.getElementById('modal').classList.remove('open'));
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('open')});
+
+document.getElementById('ticketForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const username = document.getElementById('mcUsername').value.trim();
+  const rank = document.getElementById('rankChoice').value;
+  if (!/^[A-Za-z0-9_]{3,16}$/.test(username)) {
+    alert('Please enter a valid Minecraft username (3–16 letters, numbers, or underscores).');
+    return;
+  }
+  const message = `OperaZX Rank Purchase Request\nMinecraft username: ${username}\nRank requested: ${rank}\n\nPlease confirm availability and provide the official purchase instructions.`;
+  const output = document.getElementById('ticketOutput');
+  output.textContent = message;
+  output.style.display = 'block';
+  document.getElementById('copyTicket').disabled = false;
+});
+document.getElementById('copyTicket').addEventListener('click', async function() {
+  const message = document.getElementById('ticketOutput').textContent;
+  try {
+    await navigator.clipboard.writeText(message);
+    this.textContent = 'Copied!';
+  } catch (err) {
+    this.textContent = 'Select and copy the message above';
+  }
+});
+</script>
+</body>
+</html>
